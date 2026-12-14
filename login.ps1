@@ -12,7 +12,7 @@ if (-not $Url) { Write-Host "empty URL, abort"; exit 1 }
 
 Write-Host "Verifying $Url/models ..."
 try { $m = Invoke-RestMethod -TimeoutSec 5 "$Url/models" } catch { Write-Host "endpoint unreachable"; exit 1 }
-$Model = $m.data[0].id; if (-not $Model) { $Model = "qwen4-remote" }
+$Model = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M"
 
 New-Item -ItemType Directory -Force -Path $PiDir | Out-Null
 $ModelsPath = Join-Path $PiDir "models.json"
@@ -27,7 +27,7 @@ if (Test-Path $ModelsPath) { Copy-Item $ModelsPath "$ModelsPath.bak" -Force }
    "baseUrl": "$Url",
    "compat": { "supportsDeveloperRole": false, "supportsReasoningEffort": true, "thinkingFormat": "openai" },
    "models": [
-    { "id": "$Model", "name": "Remote Mac Model", "contextWindow": 1048576, "input": ["text", "image"], "maxTokens": 16384, "reasoning": true }
+    { "id": "$Model", "name": "Qwen4 35B-A3B Q4 (Splash Mac)", "contextWindow": 1048576, "input": ["text", "image"], "maxTokens": 16384, "reasoning": true, "thinkingLevelMap": { "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": "xhigh" } }
    ]
   }
  }

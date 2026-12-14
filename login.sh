@@ -14,8 +14,7 @@ URL="${URL%/}"
 echo "Verifying $URL/models ..."
 curl -fsS -m 5 "$URL/models" >/dev/null || { echo "endpoint unreachable"; exit 1; }
 
-MODEL=$(curl -fsS -m 5 "$URL/models" | sed -n 's/.*"id":"\([^"]*\)".*/\1/p' | head -1)
-[ -n "$MODEL" ] || MODEL="qwen4-remote"
+MODEL="unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M"
 
 mkdir -p "$PI_DIR"
 [ -f "$PI_DIR/models.json" ] && cp "$PI_DIR/models.json" "$PI_DIR/models.json.bak"
@@ -29,7 +28,7 @@ cat > "$PI_DIR/models.json" <<EOF
    "baseUrl": "$URL",
    "compat": { "supportsDeveloperRole": false, "supportsReasoningEffort": true, "thinkingFormat": "openai" },
    "models": [
-    { "id": "$MODEL", "name": "Remote Mac Model", "contextWindow": 1048576, "input": ["text", "image"], "maxTokens": 16384, "reasoning": true }
+    { "id": "$MODEL", "name": "Qwen4 35B-A3B Q4 (Splash Mac)", "contextWindow": 1048576, "input": ["text", "image"], "maxTokens": 16384, "reasoning": true, "thinkingLevelMap": { "minimal": null, "low": "low", "medium": null, "high": "high", "xhigh": "xhigh" } }
    ]
   }
  }
